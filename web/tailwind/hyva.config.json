@@ -1,14 +1,29 @@
 {
+  "notice": [
+    "OpenPOS ships a prebuilt web/css/styles.css, like the Hyva Default Theme.",
+    "includeExternalModules is false so that build only contains OpenPOS and its Hyva dependencies, and never depends on which other modules a site has installed (app/etc/hyva-themes.json).",
+    "To style third-party Hyva compatible modules on POS pages, create a child theme of Zero1/open-pos-default-theme and build its CSS there."
+  ],
   "tailwind": {
+    "includeExternalModules": false,
     "include": [
       {
+        "src": "vendor/hyva-themes/magento2-theme-module/src"
+      },
+      {
         "src": "vendor/hyva-themes/magento2-default-theme"
+      },
+      {
+        "src": "vendor/magewirephp/magewire/src"
       },
       {
         "src": "vendor/zero1/open-pos"
       },
       {
         "src": "vendor/zero1/open-pos-rma"
+      },
+      {
+        "src": "vendor/zero1/open-pos-default-payments"
       }
     ],
     "exclude": []

@@ -28,7 +28,7 @@ if (!hasProxyArg && proxy === "http://my-magento.test") {
     console.error(`
 To set an alternative proxy, use: 'npm run browser-sync -- --proxy http://hyva.test'.
 You can also use an HTTPS local address: 'npm run browser-sync -- --proxy https://hyva.test --https'.
-Alternatively, update the defaultProxy value in 'browser-sync.config.js'.
+Alternatively, update the defaultProxy value in 'browser-sync.config.cjs'.
 `);
     process.exit(1);
 }
@@ -39,7 +39,12 @@ try {
         port: 3000,
         rewriteRules: [
             {
-                match: new RegExp(`${new URL(proxy).origin}`, "g"),
+                // Skip the origin used for `var BASE_URL = '...'`, so frontend JS
+                // relying on window.BASE_URL keeps the full URL instead of just "/".
+                match: new RegExp(
+                    `(?<!BASE_URL = ['"])${new URL(proxy).origin}`,
+                    "g",
+                ),
                 replace: "",
             },
         ],
