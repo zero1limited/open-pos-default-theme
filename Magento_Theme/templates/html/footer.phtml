@@ -52,6 +52,7 @@ $admin = $viewModels->require(Admin::class);
 
             <div class="w-full openpos-popup-content">
                 <a href="/openpos/order/index/" class="flex items-center w-full p-8 border-b cursor-pointer bg-container-lighter border-container level-0 font-bold"><?php echo __('View orders'); ?></a>
+                <a href="<?= $escaper->escapeUrl($block->getUrl('openpos/order/success')); ?>" class="flex items-center w-full p-8 border-b cursor-pointer bg-container-lighter border-container level-0 font-bold"><?php echo __('Reprint last order'); ?></a>
                 <a href="<?= $escaper->escapeUrl($admin->getAdminUrl()); ?>" class="flex items-center w-full p-8 border-b cursor-pointer bg-container-lighter border-container level-0 font-bold"><?php echo __('Return to admin'); ?></a>
                 <a href="/openpos/tillsession/login/" class="flex items-center w-full p-8 border-b cursor-pointer bg-container-lighter border-container level-0 font-bold"><?php echo __('Logout of '); ?><span class="openpos-logo"></span></a>
             </div>
