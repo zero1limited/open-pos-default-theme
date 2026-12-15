@@ -6,11 +6,17 @@
  * See https://hyva.io/license
  */
 
+use Hyva\Theme\Model\ViewModelRegistry;
 use Magento\Checkout\Block\Onepage\Link;
 use Magento\Framework\Escaper;
+use Zero1\OpenPos\ViewModel\Layaways;
 
 /** @var Escaper $escaper */
 /** @var Link $block */
+/** @var ViewModelRegistry $viewModels */
+
+/** @var Layaways $layawaysViewModel */
+$layawaysViewModel = $viewModels->require(Layaways::class);
 ?>
 <?php if ($block->isPossibleOnepageCheckout()): ?>
     <a @click.prevent.stop="$dispatch('toggle-authentication',
@@ -23,8 +29,10 @@ use Magento\Framework\Escaper;
         <?= $escaper->escapeHtml(__('Pay')) ?>
     </a>
 
-    <form action="<?= $block->getUrl('openpos/order/stash') ?>" method="post">
-        <?= $block->getBlockHtml('formkey') ?>
-        <button type="submit" class="btn btn-primary rounded text-lg font-medium p-6 my-4 checkout justify-center text-center"> <?= $escaper->escapeHtml(__('Order without Payment')) ?></button>
-    </form>
+    <?php if ($layawaysViewModel->canOrderWithoutPayment()): ?>
+        <form action="<?= $block->getUrl('openpos/order/stash') ?>" method="post">
+            <?= $block->getBlockHtml('formkey') ?>
+            <button type="submit" class="btn btn-primary rounded text-lg font-medium p-6 my-4 checkout justify-center text-center"> <?= $escaper->escapeHtml(__('Layaways / split payments')) ?></button>
+        </form>
+    <?php endif ?>
 <?php endif ?>
