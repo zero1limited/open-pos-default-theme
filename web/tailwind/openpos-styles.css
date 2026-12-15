@@ -433,6 +433,29 @@ html {
 }
 
 /* ===================================================
+** Home page
+=================================================== */
+
+/* The home page content (welcome, quick links, CMS block) fills the free space, so the "powered by" line sits at the
+   bottom of it, just above the menu bar. The main content area is empty on this page. */
+.openpos-index-index {
+    .page-wrapper {
+        min-height: 100dvh;
+    }
+    .top-container {
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+    }
+    .page-main {
+        flex-grow: 0;
+    }
+    .openpos-homepage-powered-by {
+        margin-top: auto;
+    }
+}
+
+/* ===================================================
 ** Catalog
 =================================================== */
 
@@ -460,6 +483,49 @@ html {
     }
     #add-to-compare {
         display: none;
+    }
+    /* Product details are under the gallery (Magento_Catalog::product/product-detail-page.phtml), one section per row */
+    .openpos-product-details > .grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    /* Swatches: the till's product info column is narrow and products can have many options (e.g. jeans sizes), so
+       show the option label above its swatches and let the swatches wrap, rather than one row in half the width */
+    .swatch-attribute > div {
+        flex-direction: column;
+        align-items: stretch;
+        padding-block: 0.75rem;
+    }
+    .swatch-attribute .product-option-label,
+    .swatch-attribute .product-option-values {
+        width: 100%;
+        margin-left: 0;
+    }
+    .swatch-attribute .product-option-label {
+        margin-bottom: 0.5rem;
+    }
+    .swatch-attribute-options {
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin: 0;
+
+        > * {
+            margin: 0;
+        }
+    }
+    /* Price, qty and add to basket: the price on its own line, then the qty and a button filling the rest of the line.
+       Hyvä puts them in one row sized to its content, where the full width primary button (see Primary CTAs) was
+       sized against whatever the price left, so the qty and button moved when the price changed (e.g. choosing a size) */
+    .product-info-main div:has(> div > #product-addtocart-button) {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .product-info-main div:has(> #product-addtocart-button) {
+        margin-left: 0;
+        margin-top: 0.75rem;
+    }
+    .product-info-main #product-addtocart-button {
+        width: auto;
+        flex: 1 1 auto;
     }
     .grid.lg\:grid-cols-2.gap-8 .container {
         padding-left: 0;
@@ -622,6 +688,10 @@ html {
     .order-details-items .actions-toolbar {
         display: none;
     }
+    /* Hyvä's order view has a card for the customer account's order links ('order_top_items'), which is empty on the till */
+    .order-details-items > .card:not(:has(*)) {
+        display: none;
+    }
 }
 
 /* ===================================================
@@ -630,7 +700,7 @@ html {
 
 .checkout-onepage-success,
 .openpos-order-view,
-.openpos-layaways-makepayment,
+.openpos-order_payment-create,
 .openpos-order-success {
     #maincontent,
     .page-footer,
