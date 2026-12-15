@@ -1,0 +1,51 @@
+<?php
+/**
+ * Hyvä Themes - https://hyva.io
+ * Copyright © Hyvä Themes. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+/**
+ * OpenPOS: from Hyvä Default theme 1.4 Magento_Catalog::product/product-detail-page.phtml.
+ * The product details (description etc.) are shown under the gallery, beside the product info, rather than below
+ * both, so they are seen without scrolling past the add to basket form. On small screens the order is unchanged.
+ */
+
+declare(strict_types=1);
+
+use Magento\Catalog\Block\Product\View;
+use Magento\Framework\Escaper;
+
+/** @var View $block */
+/** @var Escaper $escaper */
+
+$detailsHtml = trim((string)$block->getChildHtml('product.info.details'));
+?>
+
+<section
+    class="pb-6 md:py-6 grid grid-cols-1 gap-4 md:items-start md:grid-cols-[42%_minmax(0px,1fr)] md:grid-rows-[auto_1fr] lg:grid-cols-2 lg:gap-x-10"
+    aria-label="<?= $escaper->escapeHtmlAttr(__('Product Info')) ?>"
+>
+    <div class="md:col-start-1 md:row-start-1">
+        <?= $block->getChildHtml('product.media') ?>
+    </div>
+    <div class="md:col-start-2 md:row-start-1 md:row-span-2">
+        <?= $block->getChildHtml('product.info') ?>
+    </div>
+    <?php if ($detailsHtml !== ''): ?>
+        <div class="openpos-product-details md:col-start-1 md:row-start-2">
+            <?= /* @noEscape */ $detailsHtml ?>
+        </div>
+    <?php endif; ?>
+</section>
+
+<?= $block->getChildHtml('product_options_wrapper_bottom') ?>
+
+<?= $block->getChildHtml('related') ?>
+
+<?= $block->getChildHtml('upsell') ?>
+
+<section aria-label="<?= $escaper->escapeHtmlAttr(__('Product Reviews')) ?>">
+    <?= $block->getChildHtml('review_list') ?>
+    <?= $block->getChildHtml('review_form') ?>
+</section>
